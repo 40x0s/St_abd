@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة التحليل الجنائي للبرمجيات الخبيثة | Malware Analysis Mastery - Eng. Abdulkareem AlBashiri</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="منصة مذاكرة متكاملة لتحليل البرمجيات الخبيثة - ترجمة عربية انجليزية، صور السلايدات الأصلية، أسئلة متوقعة 99.9%، اختبارات تفاعلية">
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="nav">
+      <div class="logo">
+        <div class="badge">ST_ABD</div>
+        <div>
+          <div style="font-size:16px">منصة التحليل الجنائي الرقمي</div>
+          <div style="font-size:11px; color:var(--muted); font-weight:600">Malware Analysis • Eng. Abdulkareem AlBashiri • 5 Modules • 73 Slides</div>
+        </div>
+      </div>
+      <div class="searchbox">
+        <span>🔍</span>
+        <input id="searchInput" placeholder="ابحث: packed, PE, Ring0, API...">
+      </div>
+    </div>
+  </div>
+  <div class="progress-bar"><span id="progressFill"></span></div>
+</header>
+
+<div class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px">
+          <span class="chip success">🟢 بيئة آمنة SECURE ENVIRONMENT</span>
+          <span class="chip important">🔥 اختبار بعد بكرة - 16 أغسطس</span>
+          <span class="chip">📚 5 ملفات PDF أصلية</span>
+          <span class="chip">🖼️ 73 شريحة بصورها الأصلية</span>
+        </div>
+        <h1><span>تحليل البرمجيات الخبيثة</span><br>من الصفر للاحتراف بلا ترجمة كل شوي</h1>
+        <p>
+          منصة مذاكرة عالمية المستوى: كل كلمة من السلايدات مترجمة عربي-انجليزي، مع صورها الأصلية،
+          مع شرح مبسط، مع ملاحظات، مع أهم النقاط المشار لها ⭐، مع أسئلة متوقعة 99.9% واختبارات صح/خطأ واختيارات.
+          <br><b>المحاضر:</b> م. عبدالكريم البشيري - خبير التحليل الجنائي الرقمي.
+        </p>
+        <div class="stats">
+          <div class="stat"><span>📦</span><div><b>Static Triage</b><br><small>الفرز الثابت</small></div></div>
+          <div class="stat"><span>🧠</span><div><b>Decoding</b><br><small>فك شفرة الآلة</small></div></div>
+          <div class="stat"><span>🔧</span><div><b>Disassembler</b><br><small>مخطط المفكك</small></div></div>
+          <div class="stat"><span>💍</span><div><b>Ring 0</b><br><small>الحلقة صفر</small></div></div>
+          <div class="stat"><span>📦</span><div><b>Packed</b><br><small>المغلفة</small></div></div>
+        </div>
+        <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap">
+          <span class="kbd">⌨️</span> استخدم الأسهم للتنقل بين الشرائح • <span class="kbd">⛶</span> تكبير الصورة • <span class="kbd">🔍</span> بحث فوري
+        </div>
+        <div style="margin-top:14px">
+          <div class="note" style="margin:0">
+            <b>📌 كيف تذاكر بسرعة؟</b><br>
+            1- افتح الموديول الأول، شوف الصورة الأصلية على اليسار.<br>
+            2- اقرأ الترجمة العربية الحرفية + الشرح المبسط اللي يفهمك.<br>
+            3- ركز على ⭐ مهم للاختبار.<br>
+            4- روح لتبويب <b>أسئلة متوقعة 99.9%</b> احفظها.<br>
+            5- اختبر نفسك في <b>اختبار تفاعلي</b> (صح/خطأ + اختيارات).
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="exam-countdown">
+          <div style="font-size:14px; opacity:.8">موعد الاختبار</div>
+          <div style="font-size:22px; font-weight:900; margin:6px 0">بعد بكرة - يوم السبت 16 أغسطس 2026 - 9:00 صباحاً</div>
+          <div id="countdown" style="background:rgba(255,255,255,0.1); padding:10px; border-radius:10px; margin-top:10px; font-weight:800; border:1px solid rgba(255,255,255,0.2)">⏰ جاري الحساب...</div>
+          <div style="margin-top:14px; display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:12px">
+            <div style="background:rgba(255,255,255,0.08); padding:10px; border-radius:10px">
+              <b>📊 تقدمك</b><br><span id="progressText">0% مكتمل</span>
+            </div>
+            <div style="background:rgba(255,255,255,0.08); padding:10px; border-radius:10px">
+              <b>🎯 هدف</b><br>إنهاء 73 شريحة + 40 سؤال متوقع
+            </div>
+          </div>
+          <div style="margin-top:12px; font-size:12px; opacity:.7">
+            ⚠️ تذكر: اعمل في بيئة آمنة (VM). لا تشغل ملفات خبيثة على جهازك الحقيقي.
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <div class="card-body" style="padding:14px">
+            <b>🧩 واجهات المذاكرة العالمية:</b>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px">
+              <span class="chip">Coursera Style</span><span class="chip">Notion Like</span><span class="chip">Dark Mode Auto</span><span class="chip">RTL + LTR</span><span class="chip">Interactive Quiz</span><span class="chip">Slide Sync</span>
+            </div>
+            <div style="margin-top:10px; font-size:12px; color:var(--muted)">
+              تم الحفاظ على كل الصور الأصلية من الـ PDF بدون حذف أي كلمة. كل شريحة لها صورتها + نصها الأصلي + ترجمة حرفية + شرح مبسط + أهم النقاط.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="layout">
+    <aside class="sidebar">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px">
+        <b>📚 الموديولات (5)</b>
+        <span class="chip" style="font-size:10px">73 شريحة</span>
+      </div>
+      <div id="moduleList" class="module-list"></div>
+      <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border)">
+        <b style="font-size:13px">🔥 ملاحظات سريعة للاختبار:</b>
+        <div style="font-size:12px; color:var(--muted); margin-top:6px; line-height:1.6">
+          • ترتيب التحقيق: Triage → Surface → Roadblock → Deep → Synthesis<br>
+          • Raw 0 + Virtual كبير = Packed مؤكد<br>
+          • Error Messages أثمن نص<br>
+          • .text وحيد تنفيذي<br>
+          • SetWindowsHookEx = كيلوجر<br>
+          • Ring0 = BSOD<br>
+          • SSN في EAX يتغير<br>
+          • LoadLibrary+GetProcAddress = مضغوط<br>
+          • 3 دوافع تغليف: توقيع ساندبوكس حجم<br>
+          • EIP حاسم للاستغلال<br>
+          • MZ = 4D5A<br>
+          • Assembly حقيقة نهائية
+        </div>
+      </div>
+      <div style="margin-top:12px">
+        <a href="https://github.com/40x0s/St_abd" target="_blank" class="btn btn-outline" style="display:block; text-align:center; font-size:12px">📂 فتح GitHub الأصلي</a>
+      </div>
+    </aside>
+    <main id="contentArea" class="content-area"></main>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div>منصة مذاكرة صممت بعناية للاختبار بعد بكرة - Eng. Abdulkareem AlBashiri - Malware Analysis Series</div>
+    <div style="font-size:12px; margin-top:6px">جميع الصور الأصلية من سلايدات NotebookLM محفوظة في assets/slides/ • الترجمة حرفية بدون حذف • صنع لمساعدتك تحفظ بسرعة بدون ترجمة كل شوي</div>
+    <div style="margin-top:10px"><span class="chip">HTML</span> <span class="chip">CSS</span> <span class="chip">Vanilla JS</span> <span class="chip">PWA-Ready</span> <span class="chip">Offline</span></div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
