@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مختبر التحليل العكسي — Malware RE Masterclass | مراجعة الاختبار</title>
+<meta name="description" content="مراجعة شاملة ثنائية اللغة (عربي/إنجليزي) لخمس محاضرات في تحليل البرمجيات الخبيثة والهندسة العكسية — مع أسئلة متوقعة واختبارات تفاعلية">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>">
+</head>
+<body>
+<div id="app" class="app">
+
+  <!-- ======== SIDEBAR ======== -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-head">
+      <div class="brand">
+        <span class="brand-icon">🔬</span>
+        <div>
+          <div class="brand-name">CyberSyllabus</div>
+          <div class="brand-sub">Malware RE Masterclass</div>
+        </div>
+      </div>
+      <button id="sidebar-close" class="icon-btn sidebar-close" title="إغلاق">✕</button>
+    </div>
+
+    <div class="sidebar-search">
+      <input id="search-input" type="text" placeholder="ابحث في كل الدروس… 🔍" autocomplete="off">
+      <div id="search-results" class="search-results"></div>
+    </div>
+
+    <nav id="nav" class="nav"></nav>
+
+    <div class="sidebar-foot">
+      <div class="prog-wrap">
+        <div class="prog-label"><span id="prog-text">0% مكتمل</span><span id="prog-count">0/84</span></div>
+        <div class="prog-bar"><div id="prog-fill" class="prog-fill"></div></div>
+      </div>
+      <div class="foot-btns">
+        <button id="btn-final" class="btn btn-gold btn-sm">🏆 الاختبار الشامل</button>
+        <button id="btn-reset" class="btn btn-ghost btn-sm">↺ تصفير التقدم</button>
+      </div>
+    </div>
+  </aside>
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <!-- ======== MAIN ======== -->
+  <main class="main">
+    <header class="topbar">
+      <button id="sidebar-open" class="icon-btn menu-btn" title="القائمة">☰</button>
+      <div class="breadcrumb" id="breadcrumb">الرئيسية</div>
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="اللغة">
+          <button data-lang="both" class="lang-btn active" title="عربي + إنجليزي">AR+EN</button>
+          <button data-lang="ar" class="lang-btn" title="عربي فقط">ع</button>
+          <button data-lang="en" class="lang-btn" title="English only">EN</button>
+        </div>
+        <button id="theme-toggle" class="icon-btn" title="الوضع الليلي/النهاري">🌙</button>
+      </div>
+    </header>
+
+    <div id="content" class="content"></div>
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/data-decoding.js"></script>
+<script src="js/data-ring0.js"></script>
+<script src="js/data-packed.js"></script>
+<script src="js/data-triage.js"></script>
+<script src="js/data-blueprint.js"></script>
+<script src="js/quizzes.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
